@@ -699,7 +699,7 @@
 
         /* ===== MOBILE LAYER (added) — desktop untouched =====
            Phones (portrait) + phones in landscape. Layout only, no logic change. */
-        @media (max-width: 768px), (max-height: 500px) and (orientation: landscape) and (max-width: 950px) {
+        @media screen and (max-width: 768px), screen and (max-height: 500px) and (orientation: landscape) and (max-width: 950px) {
             html { -webkit-text-size-adjust: 100%; }
 
             header { padding: 10px 0; }
@@ -792,7 +792,7 @@
         }
 
         /* Very small phones (320px) */
-        @media (max-width: 360px) {
+        @media screen and (max-width: 360px) {
             .calendar-container { padding: 12px 4px; }
             .main-container { padding: 12px 4px; }
             .cal-cell { padding: 3px 1px; }
@@ -943,8 +943,8 @@
             #printPages .pp:last-child { break-after: auto; page-break-after: auto; }
             #printPages .calendar-title { font-size: 1.5rem !important; padding: 6px 10px !important; margin: 0 !important; flex: 0 0 auto; }
             #printPages .single-info { display: block !important; margin: 0 !important; padding: 5px 10px !important; font-size: 0.9rem !important; flex: 0 0 auto; }
-            #printPages .calendar-grid { flex: 1 1 auto; min-height: 0; min-width: 0 !important; width: 100%; display: grid !important; grid-template-columns: repeat(8, minmax(0, 1fr)) !important; grid-template-rows: auto repeat(4, minmax(0, 1fr)); gap: 5px !important; }
-            #printPages .cal-cell { min-height: 0 !important; padding: 3px 4px !important; gap: 1px !important; border-width: 2px !important; border-radius: 10px !important; position: static !important; transform: none !important; box-shadow: none !important; transition: none !important; overflow: hidden; }
+            #printPages .calendar-grid { flex: 1 1 auto; min-height: 0; min-width: 0 !important; width: 100%; display: grid !important; grid-auto-flow: row !important; grid-template-columns: repeat(8, minmax(0, 1fr)) !important; grid-template-rows: auto repeat(4, minmax(0, 1fr)) !important; gap: 5px !important; }
+            #printPages .cal-cell { grid-column: auto !important; grid-row: auto !important; margin: 0 !important; min-height: 0 !important; padding: 3px 4px !important; gap: 1px !important; border-width: 2px !important; border-radius: 10px !important; position: static !important; transform: none !important; box-shadow: none !important; transition: none !important; overflow: hidden; }
             #printPages .cal-header, #printPages .cal-header-label, #printPages .cal-header-day { font-size: 0.85rem !important; }
             #printPages .cal-week-label { font-size: 0.85rem !important; }
             #printPages .cal-day { font-size: 1.5rem !important; line-height: 1.1; }
