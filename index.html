@@ -1141,6 +1141,73 @@
             html[data-theme="dark"] .tc-dsms { color: #e9d5ff; }
             html[data-theme="dark"] .cal-cell .am-greg, html[data-theme="dark"] .usha-day .am-greg { color: #7dd3fc; }
         }
+        /* ===== dropdown, parda transition, responsive ===== */
+        .calendar-controls { display: none !important; }
+        .picker-bar { position: sticky; top: var(--hdr-h); z-index: 900; display: flex; justify-content: center; gap: 12px; padding: 10px; margin: 0 auto 18px; max-width: 560px;
+            background: #faf5ff; border: 2px solid #e9d5ff; border-radius: 20px; box-shadow: 0 6px 18px rgba(124,58,237,.14); }
+        .picker-bar label { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: .8rem; font-weight: 700; color: #7c3aed; text-align: center; }
+        .picker-bar select { width: 100%; min-height: 46px; padding: 8px 34px 8px 12px; font: 800 1.05rem 'Poppins', sans-serif; color: #6d28d9; border: 2px solid #c084fc; border-radius: 14px; cursor: pointer; appearance: none; -webkit-appearance: none; text-align: center; text-align-last: center; transition: border-color .3s, box-shadow .3s;
+            background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%237c3aed' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 12px center; }
+        .picker-bar select:hover, .picker-bar select:focus-visible { border-color: #7c3aed; box-shadow: 0 0 0 4px rgba(168,85,247,.18); outline: none; }
+
+        .calendar-scroll-container { margin-bottom: 0; position: relative; z-index: 2; }
+        .usha-drop { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 0fr; transition: grid-template-rows 1s cubic-bezier(.45,.05,.2,1); }
+        .usha-drop.open { grid-template-rows: 1fr; }
+        .usha-clip { min-height: 0; overflow: hidden; }
+        .usha-drop .usha-section { display: block !important; animation: none !important; margin-top: 12px; transform: translateY(-105%); opacity: 0; visibility: hidden;
+            transition: transform 1s cubic-bezier(.45,.05,.2,1), opacity .9s ease, visibility 0s 1s; }
+        .usha-drop.open .usha-section { transform: none; opacity: 1; visibility: visible; transition: transform 1s cubic-bezier(.45,.05,.2,1), opacity .9s ease, visibility 0s; }
+        .calendar-container.all-view .usha-drop { display: none; }
+
+        @keyframes softFade { from { opacity: 0; } to { opacity: 1; } }
+        .find-panel.open, .guide-overlay.open, .religious-text:not(.hidden) { animation: softFade .55s ease; }
+        body, .calendar-container, .cal-cell, .am-cell, .picker-bar { transition: background-color .5s ease, color .5s ease, border-color .5s ease, transform .3s ease, box-shadow .3s ease; }
+
+        .home-left, .home-right { min-width: min(100%, 350px); }
+        @media screen and (min-width: 769px) and (min-height: 501px), screen and (min-width: 951px) {
+            .calendar-grid { min-width: 0; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(4px, .8vw, 10px); }
+            .cal-cell { min-width: 0; padding-inline: 3px; overflow-wrap: anywhere; }
+            .cal-header-label, .cal-header-day, .cal-week-label { font-size: clamp(.68rem, 1.1vw, .95rem); }
+            .calendar-container { padding: clamp(16px, 3vw, 40px); }
+        }
+        @media screen { html[data-theme="dark"] .picker-bar { background: #21163f; border-color: #4c3a8c; }
+            html[data-theme="dark"] .picker-bar label { color: #c4b5fd; }
+            html[data-theme="dark"] .picker-bar select { background-color: #251a45; color: #e9d5ff; border-color: #6d4fc4; } }
+        @media print { .picker-bar { display: none !important; } .usha-drop { display: none; } #printPages .usha-section { transform: none; opacity: 1; visibility: visible; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }
+        /* ===== year lock picker + और नरम events ===== */
+        .lock-overlay { position: fixed; inset: 0; z-index: 3500; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(30,16,60,.6); opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s .45s; }
+        .lock-overlay.open { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+        .lock-card { position: relative; width: 100%; max-width: 400px; max-height: 100%; overflow-y: auto; padding: 18px 14px; text-align: center; background: #fff; border: 3px solid #a855f7; border-radius: 26px; transform: translateY(24px) scale(.96); transition: transform .55s cubic-bezier(.22,.8,.24,1); }
+        .lock-overlay.open .lock-card { transform: none; }
+        .lock-card h3 { color: #7c3aed; margin-bottom: 10px; }
+        .lock-close { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: none; border-radius: 50%; background: #f3e8ff; color: #7c3aed; cursor: pointer; }
+        .lock-input { width: 100%; padding: 8px; text-align: center; font: 800 1.5rem 'Poppins', sans-serif; letter-spacing: .3em; color: #6d28d9; border: 2px solid #c084fc; border-radius: 14px; }
+        .lock-wheels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 12px 0; padding: 8px; border-radius: 20px; background: linear-gradient(135deg, #4c1d95, #831843); }
+        .wheel-col button { width: 100%; height: 36px; border: none; border-radius: 10px; background: rgba(255,255,255,.18); color: #fff; cursor: pointer; }
+        .wheel { position: relative; height: 144px; margin: 6px 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: ns-resize; border-radius: 10px; background: linear-gradient(#cbb5ee, #fff 34%, #fff 66%, #cbb5ee); }
+        .wheel::after { content: ''; position: absolute; left: 0; right: 0; top: 33.33%; height: 33.33%; border-block: 2px solid #f97316; pointer-events: none; }
+        .wheel span { position: absolute; left: 0; right: 0; top: 48px; height: 48px; line-height: 48px; font-size: 2rem; font-weight: 800; color: #4c1d95; }
+        .lock-set { width: 100%; padding: 13px; border: none; border-radius: 16px; background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff; font: 800 1.1rem 'Poppins', sans-serif; cursor: pointer; }
+        @media (max-height: 500px) { .lock-card h3 { display: none; } .wheel { height: 96px; } .wheel span { top: 32px; height: 32px; line-height: 32px; font-size: 1.5rem; } .wheel-col button { height: 28px; } .lock-wheels { margin: 6px 0; } }
+        button { transition: transform .35s ease, box-shadow .35s ease, background-color .35s ease, color .35s ease, filter .35s ease; }
+        button:active { transform: scale(.95); }
+        .page-section.active { animation-duration: .95s; animation-timing-function: cubic-bezier(.22,.8,.24,1); }
+        .day-sheet { transition: transform .65s cubic-bezier(.22,.8,.24,1); }
+        .toast, .copy-notification { transition-duration: .55s; }
+        @media screen { html[data-theme="dark"] .lock-card { background: #1c1238; } html[data-theme="dark"] .lock-input { background: #251a45; color: #e9d5ff; } html[data-theme="dark"] .lock-card h3 { color: #e9d5ff; } }
+        @media print { .lock-overlay { display: none !important; } }
+        .month-card { scroll-margin-top: calc(var(--hdr-h) + 115px); }
+        @media (max-height: 500px) { .picker-bar { position: static; } .month-card { scroll-margin-top: calc(var(--hdr-h) + 12px); } }
+        @media print { *, *::before, *::after { animation: none !important; transition: none !important; } .find-panel, .toast { display: none !important; } }
+        .eye { width: 1.35em; height: 1.35em; vertical-align: -0.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .eye-open, .eye-shut { transform-origin: 12px 12px; transition: transform .45s ease, opacity .45s ease; }
+        .eye-shut, .eye.shut .eye-open { opacity: 0; transform: scaleY(.1); }
+        .eye.shut .eye-shut { opacity: 1; transform: none; }
+        .btn-row .eng-btn { background: linear-gradient(135deg, #0284c7, #2563eb); }
+        body.hide-eng .am-greg, body.hide-eng .am-usha-box .g, body.hide-eng .month-greg,
+        body.hide-eng .single-info .si-eng, body.hide-eng #currentDateDisplay { display: none !important; }
+        body:not(.hide-eng) .am-greg, body:not(.hide-eng) .month-greg { animation: softFade .55s ease; }
     </style>
 </head>
 <body>
@@ -1228,7 +1295,6 @@
             </div>
             
             <div class="calendar-controls">
-                <button class="control-btn" onclick="changeMonth(-1)">❮❮ पिछला माह</button>
                 <div class="info-box">
                     <div class="info-label">मास संख्या</div>
                     <div class="info-value" id="monthNum">00</div>
@@ -1241,7 +1307,6 @@
                     <div class="info-label">वर्ष</div>
                     <div class="info-value" id="yearVal">2083</div>
                 </div>
-                <button class="control-btn" onclick="changeMonth(1)">अगला माह ❯❯</button>
             </div>
             
             <div style="text-align: center; margin-bottom: 20px;">
@@ -1256,12 +1321,13 @@
                 </div>
             </div>
 
-            <div id="ushaSection" class="usha-section">
+            <div class="usha-drop" id="ushaDrop"><div class="usha-clip"><div id="ushaSection" class="usha-section">
                 <h3 class="usha-title">उषा सप्ताह</h3>
                 <div class="usha-grid" id="ushaGrid">
                     <!-- Usha days will appear here -->
                 </div>
             </div>
+            </div></div>
         </div>
     </section>
 
@@ -1664,6 +1730,19 @@
         renderCalendar();
     }
 
+    // आँख: धार्मिक दिन दिख रहे हों तो खुली, छुपे हों तो बंद
+    function setEye(open) {
+        const btn = document.getElementById('toggleRelBtn');
+        if (!btn.querySelector('.eye')) {
+            btn.innerHTML = `<svg class="eye" viewBox="0 0 24 24" aria-hidden="true">
+                <g class="eye-open"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g>
+                <path class="eye-shut" d="M2 10c2 3.5 5.5 5.5 10 5.5s8-2 10-5.5M5 13.5l-2 3M9.5 15.3l-.8 3.4M14.500 15.300l.8 3.4M19 13.500l2 3"/></svg> <span></span>`;
+            btn.getBoundingClientRect();
+        }
+        btn.querySelector('.eye').classList.toggle('shut', !open);
+        btn.querySelector('span').textContent = open ? 'धार्मिक दिन छुपाएं' : 'धार्मिक दिन दिखाएं';
+    }
+
     function toggleReligiousDays() {
         showReligiousDays = !showReligiousDays;
         
@@ -1671,13 +1750,25 @@
         const religiousTexts = document.querySelectorAll('.religious-text');
         
         if (showReligiousDays) {
-            toggleBtn.innerHTML = '👁️ धार्मिक दिन छुपाएं';
+            setEye(true);
             religiousTexts.forEach(text => text.classList.remove('hidden'));
         } else {
-            toggleBtn.innerHTML = '👁️ धार्मिक दिन दिखाएं';
+            setEye(false);
             religiousTexts.forEach(text => text.classList.add('hidden'));
         }
     }
+
+    const totalDaysOriginal = getTotalDaysFromEpoch, totalDaysMemo = new Map();
+    getTotalDaysFromEpoch = function (y, m) {
+        const key = y * 13 + m;
+        if (!totalDaysMemo.has(key)) totalDaysMemo.set(key, totalDaysOriginal(y, m));
+        return totalDaysMemo.get(key);
+    };
+    const changeMonthOriginal = changeMonth;
+    changeMonth = function (dir) {
+        const next = currentYear * 13 + currentMonth + dir;
+        if (next >= 0 && next < 100000 * 13) changeMonthOriginal(dir);
+    };
 
     // Initialize calendar on page load
     updateCurrentDate();
@@ -1695,7 +1786,7 @@
 
         // default: religious days hidden, shown on tap / via toggle button
         showReligiousDays = false;
-        toggleBtn.innerHTML = '👁️ धार्मिक दिन दिखाएं';
+        setEye(false);
         renderCalendar();
 
         // ----- helpers (read-only use of existing logic) -----
@@ -1705,8 +1796,8 @@
             return new Date(GREG_EPOCH[0], GREG_EPOCH[1], GREG_EPOCH[2] + off);
         }
         const fShort = dt => dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-        const fFull  = dt => dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-        const fLong  = dt => dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        const fFull  = dt => dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', ...(dt.getFullYear() < 1 ? { era: 'short' } : {}) });
+        const fLong  = dt => dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', ...(dt.getFullYear() < 1 ? { era: 'short' } : {}) });
         const fWday  = dt => dt.toLocaleDateString('hi-IN', { weekday: 'long' });
         const pad = n => String(n).padStart(2, '0');
         const dn = n => n.replace('वार', ' दिन');
@@ -1813,12 +1904,12 @@
                     const r = parseNum(num.value);
                     if (!r) return { err: 'कृपया तारीख DD:MM:YYYY में लिखें, जैसे 15:01:2083' };
                     d = r.d; m = r.m; y = r.y;
-                    if (!y) return { err: 'कृपया सही वर्ष दर्ज करें।' };
+                    if (y > 99999) return { err: 'वर्ष 0 से 99999 के बीच होना चाहिए।' };
                     if (m < 0 || m > 12) return { err: 'माह संख्या 00 से 12 के बीच होनी चाहिए।' };
                     if (d < 1) return { err: 'कृपया सही दिन दर्ज करें।' };
                 } else {
                     y = parseInt(yr.value, 10);
-                    if (!y || isNaN(y)) return { err: 'कृपया सही संवत (वर्ष) दर्ज करें।' };
+                    if (isNaN(y) || y < 0 || y > 99999) return { err: 'कृपया सही संवत (वर्ष) दर्ज करें।' };
                     m = parseInt(mn.value, 10);
                     if (wk.value === 'u') {
                         const u = getUshaDetails(y).find(x => x.name === wd.value);
@@ -1890,6 +1981,23 @@
             openSheet(el);
         });
 
+        // दूसरे page पर जाते ही detail panel बंद
+        const showPageOriginal = showPage;
+        showPage = function (id) { closeSheet(); showPageOriginal(id); };
+
+        // ----- English तारीख दिखाएं / छुपाएं (दोनों view और print) -----
+        const engBtn = document.createElement('button');
+        engBtn.type = 'button'; engBtn.className = 'toggle-btn eng-btn'; engBtn.id = 'toggleEngBtn';
+        engBtn.innerHTML = toggleBtn.querySelector('.eye').outerHTML + ' <span></span>';
+        toggleBtn.after(engBtn);
+        function setEng(show) {
+            document.body.classList.toggle('hide-eng', !show);
+            engBtn.querySelector('.eye').classList.toggle('shut', !show);
+            engBtn.querySelector('span').textContent = show ? 'English तारीख छुपाएं' : 'English तारीख दिखाएं';
+        }
+        engBtn.addEventListener('click', () => setEng(document.body.classList.contains('hide-eng')));
+        setEng(true);
+
         // ----- sticky offset (header height) -----
         function setHdr() {
             const h = document.querySelector('header').offsetHeight;
@@ -1905,18 +2013,7 @@
         function renderAllMonths() {
             const today = gregorianToBhoomandal(new Date());
             const hid = showReligiousDays ? '' : ' hidden';
-            let h = `<div class="year-bar">
-                <button class="control-btn" id="yrPrev">❮❮ पिछला वर्ष</button>
-                <div class="info-box"><div class="info-label">वर्ष</div><div class="info-value">${allYear}</div></div>
-                <button class="control-btn" id="yrNext">अगला वर्ष ❯❯</button>
-            </div>`;
-
-            h += `<div class="chip-bar" id="chipBar">`;
-            for (let m = 0; m < MONTHS.length; m++) {
-                const cur = today.year === allYear && today.month === m;
-                h += `<button class="chip${cur ? ' cur' : ''}" data-chip="${m}">${pad(m)} ${MONTHS[m]}</button>`;
-            }
-            h += `</div><div class="month-list">`;
+            let h = `<div class="month-list">`;
 
             for (let m = 0; m < MONTHS.length; m++) {
                 const isCur = today.year === allYear && today.month === m;
@@ -1963,13 +2060,7 @@
             h += `</div>`;
             closeSheet();
             wrap.innerHTML = h;
-            document.getElementById('yrPrev').onclick = function () { allYear--; renderAllMonths(); };
-            document.getElementById('yrNext').onclick = function () { allYear++; renderAllMonths(); };
-            wrap.querySelectorAll('.chip').forEach(c => c.addEventListener('click', function () {
-                const t = document.getElementById('mc-' + c.dataset.chip);
-                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }));
-        }
+            }
 
         function applyView() {
             calBox.classList.toggle('all-view', allView);
@@ -2049,6 +2140,148 @@
             prepPrint();
             setTimeout(function () { window.print(); }, 50);
         });
+
+        // ----- साल और मास के dropdown (सिर्फ front end) -----
+        const picker = document.createElement('div');
+        picker.className = 'picker-bar';
+        picker.innerHTML = `<label><span>वर्ष</span><select id="pickYear"></select></label>
+            <label><span>मास</span><select id="pickMonth"><option value="all">सभी मास</option>${MONTHS.map((n, i) => `<option value="${i}">${pad(i)} ${n}</option>`).join('')}</select></label>`;
+        toggleWrap.parentNode.insertBefore(picker, toggleWrap);
+        const ySel = picker.querySelector('#pickYear'), mSel = picker.querySelector('#pickMonth');
+        const drop = document.getElementById('ushaDrop');
+        const calm = matchMedia('(prefers-reduced-motion: reduce)');
+        function softIn(el) {
+            if (!calm.matches && el.animate) el.animate(
+                [{ opacity: 0.1, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+                { duration: 850, easing: 'cubic-bezier(.22,.8,.24,1)' });
+        }
+        function syncPicker() {
+            if (!allView) allYear = currentYear;
+            const now = gregorianToBhoomandal(new Date()).year;
+            let o = '<option value="more">✎ कोई भी वर्ष (0–99999)…</option>';
+            if (allYear < now - 10) o += `<option value="${allYear}">${allYear}</option>`;
+            for (let y = now - 10; y <= now + 10; y++) o += `<option value="${y}">${y}</option>`;
+            if (allYear > now + 10) o += `<option value="${allYear}">${allYear}</option>`;
+            ySel.innerHTML = o;
+            ySel.value = allYear;
+            mSel.value = allView ? 'all' : currentMonth;
+            const open = !allView && currentMonth === 12;
+            if (open) void drop.offsetHeight;
+            drop.classList.toggle('open', open);
+        }
+        function setYear(y) {
+            closeSheet();
+            allYear = currentYear = y;
+            if (allView) renderAllMonths(); else renderCalendar();
+        }
+        ySel.addEventListener('change', () => {
+            if (ySel.value === 'more') { ySel.value = allYear; openLock(); return; }
+            setYear(+ySel.value);
+        });
+
+        // ----- 5 अंकों वाला meter / lock year picker -----
+        const lock = document.createElement('div');
+        lock.className = 'lock-overlay';
+        lock.innerHTML = `<div class="lock-card" role="dialog" aria-modal="true" aria-label="वर्ष चुनें">
+            <button type="button" class="lock-close" aria-label="बंद करें">✕</button>
+            <h3>वर्ष चुनें</h3>
+            <input class="lock-input" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="वर्ष लिखें (0 से 99999)">
+            <div class="lock-wheels">${[0, 1, 2, 3, 4].map(i => `<div class="wheel-col">
+                <button type="button" data-i="${i}" data-step="1" aria-label="अंक ${i + 1} बढ़ाएँ">▲</button>
+                <div class="wheel" data-i="${i}" tabindex="0" role="spinbutton" aria-label="अंक ${i + 1}">${'<span></span>'.repeat(5)}</div>
+                <button type="button" data-i="${i}" data-step="-1" aria-label="अंक ${i + 1} घटाएँ">▼</button></div>`).join('')}</div>
+            <button type="button" class="lock-set">✔ सेट करें</button></div>`;
+        document.body.appendChild(lock);
+        const lockIn = lock.querySelector('.lock-input');
+        const mod = n => ((n % 10) + 10) % 10;
+        const wheels = [...lock.querySelectorAll('.wheel')].map(el => ({ el, cur: 0, to: 0, drag: null }));
+        const lockValue = () => wheels.map(w => mod(Math.round(w.to))).join('');
+        let raf = 0;
+        function paint(w) {
+            const h = w.el.clientHeight / 3 || 52, mid = Math.round(w.cur);
+            [...w.el.children].forEach((sp, k) => {
+                const n = mid + k - 2, gap = n - w.cur;
+                sp.textContent = mod(n);
+                sp.style.transform = `translateY(${gap * h}px) scale(${1 - Math.min(Math.abs(gap), 1) * 0.3})`;
+                sp.style.opacity = Math.max(0, 1 - Math.abs(gap) * 0.65);
+            });
+            w.el.setAttribute('aria-valuenow', mod(Math.round(w.to)));
+        }
+        function spin() {
+            let moving = false;
+            wheels.forEach(w => {
+                if (!w.drag) w.cur += (w.to - w.cur) * (calm.matches ? 1 : 0.14);
+                if (Math.abs(w.to - w.cur) < 0.002) w.cur = w.to; else moving = true;
+                paint(w);
+            });
+            raf = moving ? requestAnimationFrame(spin) : 0;
+        }
+        const run = () => { if (!raf) raf = requestAnimationFrame(spin); };
+        function turn(w, step) { w.to = Math.round(w.to) + step; lockIn.value = lockValue(); run(); }
+        function showDigits(text) {
+            const t = text.padStart(5, '0');
+            wheels.forEach((w, i) => {
+                let diff = mod(+t[i] - mod(Math.round(w.to)));
+                if (diff > 5) diff -= 10;
+                w.to = Math.round(w.to) + diff;
+            });
+            run();
+        }
+        wheels.forEach(w => {
+            w.el.addEventListener('pointerdown', e => { w.drag = { y: e.clientY, from: w.cur, moved: false }; w.el.setPointerCapture(e.pointerId); });
+            w.el.addEventListener('pointermove', e => {
+                if (!w.drag) return;
+                const dy = e.clientY - w.drag.y;
+                if (Math.abs(dy) > 4) w.drag.moved = true;
+                w.cur = w.to = w.drag.from - dy / (w.el.clientHeight / 3);
+                paint(w);
+            });
+            const end = () => { if (!w.drag) return; w.drag = null; w.to = Math.round(w.to); lockIn.value = lockValue(); run(); };
+            w.el.addEventListener('pointerup', end);
+            w.el.addEventListener('pointercancel', end);
+            let acc = 0;
+            w.el.addEventListener('wheel', e => {
+                e.preventDefault(); acc += e.deltaY;
+                if (Math.abs(acc) >= 40) { turn(w, acc > 0 ? 1 : -1); acc = 0; }
+            }, { passive: false });
+            w.el.addEventListener('keydown', e => {
+                if (e.key === 'ArrowUp') { e.preventDefault(); turn(w, 1); }
+                else if (e.key === 'ArrowDown') { e.preventDefault(); turn(w, -1); }
+                else if (/^\d$/.test(e.key)) {
+                    const v = lockValue().split(''), i = +w.el.dataset.i;
+                    v[i] = e.key; showDigits(v.join('')); lockIn.value = v.join('');
+                    if (wheels[i + 1]) wheels[i + 1].el.focus();
+                }
+            });
+        });
+        function openLock() {
+            const t = String(allYear).padStart(5, '0');
+            lockIn.value = t; showDigits(t); lock.classList.add('open');
+        }
+        const closeLock = () => lock.classList.remove('open');
+        function applyLock() {
+            const y = parseInt(lockValue(), 10);
+            closeLock();
+            setTimeout(() => setYear(y), 250);
+        }
+        lockIn.addEventListener('input', () => { lockIn.value = lockIn.value.replace(/\D/g, '').slice(0, 5); if (lockIn.value) showDigits(lockIn.value); });
+        lockIn.addEventListener('focus', () => lockIn.select());
+        lockIn.addEventListener('blur', () => { lockIn.value = lockValue(); });
+        lockIn.addEventListener('keydown', e => { if (e.key === 'Enter') applyLock(); });
+        lock.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => turn(wheels[+b.dataset.i], +b.dataset.step)));
+        lock.querySelector('.lock-set').addEventListener('click', applyLock);
+        lock.querySelector('.lock-close').addEventListener('click', closeLock);
+        lock.addEventListener('click', e => { if (e.target === lock) closeLock(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLock(); });
+        mSel.addEventListener('change', () => {
+            if (mSel.value === 'all') { allView = true; applyView(); return; }
+            closeSheet();
+            currentMonth = +mSel.value;
+            if (allView) { allView = false; applyView(); } else renderCalendar();
+        });
+        new MutationObserver(() => { syncPicker(); softIn(document.getElementById('calendarGrid')); softIn(calBox.querySelector('.single-info') || mSel); })
+            .observe(document.getElementById('calendarGrid'), { childList: true });
+        new MutationObserver(() => { syncPicker(); softIn(wrap); }).observe(wrap, { childList: true });
 
         applyView();
 
@@ -2206,7 +2439,9 @@
             const v = document.getElementById('fgDate').value;
             if (!v) return findErr('कृपया English तारीख चुनें।');
             const p = v.split('-').map(Number);
-            const b = gregorianToBhoomandal(new Date(p[0], p[1] - 1, p[2], 12, 0, 0));
+            const picked = new Date(2000, 0, 1, 12, 0, 0);
+            picked.setFullYear(p[0], p[1] - 1, p[2]);
+            const b = gregorianToBhoomandal(picked);
             findShow(b.year, b.month, b.day);
         });
         document.getElementById('fgGoBhu').addEventListener('click', function () {
